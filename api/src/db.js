@@ -1,5 +1,6 @@
 require('dotenv').config();
 const { Sequelize } = require('sequelize');
+const pg = require('pg');
 const fs = require('fs');
 const path = require('path');
 
@@ -14,12 +15,14 @@ if (NODE_ENV === 'production' && !DATABASE_URL) {
 const sequelize = DATABASE_URL
   ? new Sequelize(DATABASE_URL, {
       dialect: 'postgres',
+      dialectModule: pg,
       logging: false,
       dialectOptions: NODE_ENV === 'production'
         ? { ssl: { require: true, rejectUnauthorized: false } }
         : {},
     })
   : new Sequelize(`postgres://${DB_USER}:${DB_PASSWORD}@${DB_HOST}/${DB_NAME}`, {
+      dialectModule: pg,
       logging: false,
       native: false,
     });
