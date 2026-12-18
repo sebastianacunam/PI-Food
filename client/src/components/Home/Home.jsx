@@ -17,9 +17,6 @@ export default function Home(){
         const allRecipes = useSelector( (state) => state.recipes )
         const allDiets = useSelector ( (state) => state.diets)
     //-------------------------------------------
-        //estado para el re-renderizado de az-za y el de .............
-        const [order, setOrder] = useState("");
-    //-------------------------------------------
         //variables para el paginado
     const [currentPage, setCurrentPage] = useState(1)
     const [recipes] = useState(9)
@@ -57,27 +54,23 @@ export default function Home(){
             e.preventDefault();
             dispatch(filterDiet(e.target.value));
             setCurrentPage(1);
-            // setOrder(`Ordenado: ${e.target.value}`);
         }
         function handleByScore(e) {
             e.preventDefault();
             dispatch(filterByScore(e.target.value));
             setCurrentPage(1);
-            // setOrder(`Ordenado: ${e.target.value}`);
         }
 
         function handleOrderByName (e) {
             e.preventDefault();
             dispatch(orderByName(e.target.value));
             setCurrentPage(1);
-            setOrder(`Ordenado: ${e.target.value}`);
         }
 
         function handleOrderByHealthyScore (e) {
             e.preventDefault();
             dispatch(orderByHealthy(e.target.value));
             setCurrentPage(1);
-            setOrder(`Ordenado: ${e.target.value}`);
         }
     //-------------------------------------------
 

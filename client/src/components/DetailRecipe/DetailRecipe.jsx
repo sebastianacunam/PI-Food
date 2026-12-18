@@ -11,10 +11,11 @@ export default function DetailRecipe (props){
 
     const dispatch = useDispatch();
     const recipeDetail = useSelector( (state) => state.detail )
+    const { id } = props.match.params
 
     useEffect(()=>{
-        dispatch(getDetailById(props.match.params.id))
-    }, [dispatch])
+        dispatch(getDetailById(id))
+    }, [dispatch, id])
 
 
     return (
