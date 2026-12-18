@@ -1,63 +1,56 @@
-const axios = require ('axios')
-const e = require('express')
-const { Recipe, Diet } = require ('../db')
-const { API_KEY } = process.env
+const axios = require('axios');
+const { Recipe, Diet } = require('../db');
+const { API_KEY } = process.env;
 
 const getRecipeAPI = async () => {
-    try {
-        const recipesApi = await axios(`https://api.spoonacular.com/recipes/complexSearch?apiKey=${API_KEY}&addRecipeInformation=true&number=100`)
-        const recipes = recipesApi?.data.results.map(r =>{
-            return {
-                id: r.id,
-                name: r.title,
-                resume: r.summary,
-                // rate: r.spoonacularScore,
-                healthy: r.healthScore,
-                // instructions: r.analyzedInstructions.map( i => i.steps.map( s => s.step )),
-                diets: r.diets.map( d => d),
-                image: r.image,
-            }
-        });
-        return recipes ? recipes : []
-    } catch (error) {
-        return error.response.statusText
-    }
-}
-
+    const recipesApi = await axios.get('https://api.spoonacular.com/recipes/complexSearch', {
+        params: {
+            apiKey: API_KEY,
+            addRecipeInformation: true,
+            number: 100,
+        },
+    });
+    return recipesApi.data.results.map((recipe) => ({
+        id: recipe.id,
+        name: recipe.title,
+        resume: recipe.summary,
+        healthy: recipe.healthScore,
+        diets: recipe.diets,
+        image: recipe.image,
+    }));
+};
 
 const getRecipesDbSecondTry = async () => {
-    const dbInfo = await Recipe.findAll({include: Diet})
-    const finalDbInfo = dbInfo.map( e => {
-        const diets = []
-        for (let i = 0; i < e.dataValues.diets ; i++){
-            diets.push(e.dataValues.diets[i].dataValues.name)
-        }
-        return {
-            id: e.dataValues.id,
-            name: e.dataValues.name,
-            resume: e.dataValues.resume,
-            // rate: e.dataValues.rate,
-            healthy: e.dataValues.healthy,
-            // instructions: e.dataValues.instructions,
-            image: e.dataValues.image,
-            diets: diets
-        }
-    })
-    return finalDbInfo
-}
-//---------------------------------------------------------------
+    const dbInfo = await Recipe.findAll({ include: Diet });
+    return dbInfo.map((recipe) => ({
+        id: recipe.id,
+        name: recipe.name,
+        resume: recipe.resume,
+        healthy: recipe.healthy,
+        image: recipe.image,
+        diets: recipe.diets.map((diet) => diet.name),
+    }));
+};
 
 const getAllRecipes = async () => {
-    const apiInfo = await getRecipeAPI();
+    let apiInfo;
+    let apiError;
+    try {
+        apiInfo = await getRecipeAPI();
+    } catch (error) {
+        apiError = error;
+    }
+
     const dbInfo = await getRecipesDbSecondTry();
-    
-    if (apiInfo === "Unauthorized") return dbInfo; 
-    const allRecipes = apiInfo.concat(dbInfo);
-    return allRecipes;
-}
+    if (apiError) {
+        if (dbInfo.length) return dbInfo;
+        throw apiError;
+    }
+    return apiInfo.concat(dbInfo);
+};
 
 module.exports = {
-    getRecipeAPI, 
+    getRecipeAPI,
     getRecipesDbSecondTry,
-    getAllRecipes
-}
+    getAllRecipes,
+};

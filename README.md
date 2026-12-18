@@ -28,3 +28,11 @@ sus tipos de dietas!.<p/>
 📌 En el Front End se utilizo #React y #Redux<br/>
 </p>
 
+## Publicación
+
+La app se despliega como dos proyectos de Vercel:
+
+1. **API:** importa el repo con `api` como *Root Directory*. Configura `DATABASE_URL` con la URL de PostgreSQL de Neon (preferentemente la URL pooled) y `API_KEY` con tu clave de Spoonacular. La API crea las tablas al recibir la primera petición.
+2. **Frontend:** importa el repo con `client` como *Root Directory* y configura `REACT_APP_API` con la URL pública del proyecto de la API, sin `/` al final. Esta variable se incorpora durante el build, así que hay que redeployar el frontend después de cambiarla.
+
+No agregues estas claves al código ni al repo: configúralas en las variables de entorno de cada proyecto. El plan gratuito de cada proveedor puede tener cuotas o límites cambiantes; Neon suspende el cómputo inactivo y lo reactiva con tráfico, mientras Spoonacular puede limitar las consultas según el plan de la API key.

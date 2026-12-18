@@ -18,13 +18,15 @@
 //                       `=---='
 //     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 const server = require('./src/app.js');
-const { conn } = require('./src/db.js');
+const { initializeDatabase } = require('./src/db.js');
 
-// Syncing all the models at once.
-conn.sync({ force: false }).then(() => {
-  server.listen(process.env.PORT, () => {
-    console.log('%s listening at 3001'); // eslint-disable-line no-console
+initializeDatabase()
+  .then(() => {
+    server.listen(process.env.PORT || 3001, () => {
+      console.log('API listening on port %s', process.env.PORT || 3001); // eslint-disable-line no-console
+    });
+  })
+  .catch((error) => {
+    console.error('Unable to initialize the database:', error.message);
+    process.exitCode = 1;
   });
-});
-
-// se cambia el 3001 del server.listen por la variable process.env.PORT 

@@ -7,23 +7,22 @@ const {
   DB_USER, DB_PASSWORD, DB_HOST, DB_NAME, DATABASE_URL, NODE_ENV,
 } = process.env;
 
-// Configuración de Sequelize
-const sequelize = 
-  NODE_ENV === "production"
-    ? new Sequelize(DATABASE_URL, {
-        dialect: "postgres",
-        logging: false, // deshabilitar logs en producción
-        dialectOptions: {
-          ssl: {
-            require: true,
-            rejectUnauthorized: false, // Desactiva validación estricta del certificado SSL
-          },
-        },
-      })
-    : new Sequelize(`postgres://${DB_USER}:${DB_PASSWORD}@${DB_HOST}/${DB_NAME}`, {
-        logging: false,
-        native: false, // Permitir usar pg-native
-      });
+if (NODE_ENV === 'production' && !DATABASE_URL) {
+  throw new Error('DATABASE_URL must be set in production');
+}
+
+const sequelize = DATABASE_URL
+  ? new Sequelize(DATABASE_URL, {
+      dialect: 'postgres',
+      logging: false,
+      dialectOptions: NODE_ENV === 'production'
+        ? { ssl: { require: true, rejectUnauthorized: false } }
+        : {},
+    })
+  : new Sequelize(`postgres://${DB_USER}:${DB_PASSWORD}@${DB_HOST}/${DB_NAME}`, {
+      logging: false,
+      native: false,
+    });
 
 const basename = path.basename(__filename);
 const modelDefiners = [];
@@ -55,8 +54,20 @@ const { Recipe, Diet } = sequelize.models;
 Recipe.belongsToMany(Diet, { through: 'recipe_diet' });
 Diet.belongsToMany(Recipe, { through: 'recipe_diet' });
 
+let syncPromise;
+const initializeDatabase = () => {
+  if (!syncPromise) {
+    syncPromise = sequelize.sync({ force: false }).catch((error) => {
+      syncPromise = undefined;
+      throw error;
+    });
+  }
+  return syncPromise;
+};
+
 // Exportamos los modelos y la conexión
 module.exports = {
   ...sequelize.models, // para importar los modelos
   conn: sequelize, // para importar la conexión
+  initializeDatabase,
 };

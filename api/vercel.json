@@ -3,10 +3,7 @@
     "builds": [
       {
         "src": "src/app.js",
-        "use": "@vercel/node",
-        "config": {
-          "nodeVersion": "16"
-        }
+        "use": "@vercel/node"
       }
     ],
     "routes": [

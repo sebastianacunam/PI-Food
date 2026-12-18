@@ -1,193 +1,174 @@
-.background{
-    background-image: url('https://c.wallhere.com/photos/2a/5e/food_vegetables_tomatoes_salad_Pepper_Garlic_Paprika-1949021.jpg!d');
-    background-repeat: no-repeat center center;
-    background-attachment: fixed;
-    background-size: cover;
-    position: absolute;
+.background {
+    min-height: 100vh;
     width: 100%;
-    min-height:100%;
+    box-sizing: border-box;
+    padding-bottom: 36px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(248, 246, 235, 0.91), rgba(248, 246, 235, 0.97)),
+        url('https://c.wallhere.com/photos/2a/5e/food_vegetables_tomatoes_salad_Pepper_Garlic_Paprika-1949021.jpg!d') center / cover fixed;
+}
 
-} 
+.menu1 {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    min-height: 90px;
+    padding: 12px clamp(18px, 5vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(36, 61, 45, 0.97);
+    box-shadow: 0 8px 26px rgba(31, 48, 36, 0.16);
+}
 
-.loaderContainer{
+.searchBarContainer,
+.searchBarContainer2 {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.filtersFont {
+    margin: 0;
+    color: #fffdf5;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.filtersFontLoader {
+    color: #315940;
+}
+
+.btnMenu1 {
+    padding: 11px 16px;
+    border: 1px solid rgba(255, 253, 245, 0.4);
+    border-radius: 999px;
+    background: transparent;
+    color: #fffdf5;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.btnMenu1:hover {
+    background: #fffdf5;
+    color: #315940;
+}
+
+.menu2 {
+    max-width: 1120px;
+    margin: 28px auto 20px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    border: 1px solid #e6e5d9;
+    border-radius: 18px;
+    background: rgba(255, 255, 250, 0.9);
+    box-shadow: 0 8px 25px rgba(51, 65, 48, 0.07);
+}
+
+.menu2 > div {
     display: flex;
     flex-direction: column;
-    margin-top: 15%;
-    align-items: center;
+    align-items: flex-start;
+    gap: 8px;
 }
 
-.loaderInnerContainer{
-    background-color: rgba(52, 104, 97, 0.795);
-    padding: 65px;
+.menu2 .filtersFont {
+    color: #78816f;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.each {
+    min-width: 190px;
+    height: 42px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    border: 1px solid #d7ddce;
     border-radius: 10px;
+    background: #fffefa;
+    color: #304b38;
+    font-size: 14px;
 }
 
-.menu1{
-    padding: 10px;
+.each:focus-visible {
+    outline: 2px solid #63814f;
+    outline-offset: 2px;
+}
+
+.loaderContainer {
+    min-height: 55vh;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: space-evenly;
-    background-color: rgb(52, 104, 97);
-}
-
-.searchBarContainer{
-    display: flex;
-    flex-direction: row;
-    padding: 10px;
-}
-
-.searchBarContainer2{
-    display: flex;
-    flex-direction: row;
-    padding: 10px;
-}
-
-.btnMenu1{
-    padding: 10px;
-    background-color: rgb(110, 133, 130);
-    border-color: rgb(67, 82, 80);
-    color: #3f3f3f;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-left: 20px;
-}
-
-.filtersFont, .filtersFontLoader{
-    color: #1a1a1a;
-}
-
-.menu2{
-    padding: 10px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-    background-color: rgba(52, 104, 97, 0.678);
-    
-}
-
-.each{
-    min-width: 225px;
-    /* padding: 15px; */
-    background-color: rgb(110, 133, 130);
-    border-color: rgb(67, 82, 80);
-    color: #3f3f3f;
-    border-radius: 8px;
-    height: 30px;
-}
-
-.pageIdentifier{
-    display: flex;
     justify-content: center;
-    background-color: rgba(161, 196, 191, 0.705);
-    width: 125px;
-    border-radius: 8px;
-    padding-bottom: 5px;
-    padding-top: 5px;
 }
-.containerPageIdentifier{
-    margin-top: -45px;
+
+.loaderInnerContainer {
+    padding: 36px;
+    border-radius: 20px;
+    background: rgba(255, 255, 250, 0.92);
+    box-shadow: 0 12px 35px rgba(51, 65, 48, 0.1);
+}
+
+.containerPageIdentifier {
+    margin-top: 4px;
     display: flex;
     justify-content: center;
 }
 
-
-/* Responsividad */
-@media (max-width: 1024px) {
-    .menu1, .menu2 {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .each {
-        min-width: 180px;
-    }
+.pageIdentifier {
+    margin: 0;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #315940;
+    color: #fffdf5;
+    font-size: 13px;
 }
 
 @media (max-width: 768px) {
-    .menu1{
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-        background-color: rgb(52, 104, 97);
-    }
-    
-    .menu2{
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-        background-color: rgba(52, 104, 97, 0.678);
-        
-    }
-
-    .loaderContainer{
-        margin-top: 15%;
-    }
-
-    .loaderInnerContainer{
-        padding: 40px;
-    }
-
-    .filtersFontLoader{
-        color: #1a1a1a;
-        font-size: 14px;
-    }
-
-        
-    .searchBarContainer{
-        display: flex;
-        flex-direction: column;
-        padding: 10px;
-    }
-
-    .searchBarContainer2{
-        display: flex;
-        flex-direction: row;
-        padding: 10px;
-    }
-
-    .loaderContainer{
-        margin-top: 35%;
-    }
-
-    .btnMenu1, .each {
-        width: 100%;
-        text-align: center;
-    }
-}
-
-@media (max-width: 480px) {
     .background {
-        background-size: cover;
         background-attachment: scroll;
     }
 
-    .menu1{
-        padding: 10px;
-        display: flex;
+    .menu1,
+    .searchBarContainer,
+    .searchBarContainer2 {
         flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-        background-color: rgb(52, 104, 97);
-    } 
-    
+        justify-content: center;
+    }
+
+    .menu1 {
+        position: relative;
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .searchBarContainer,
+    .searchBarContainer2 {
+        gap: 10px;
+        padding: 0;
+    }
+
     .menu2 {
+        margin: 18px 14px;
+        align-items: stretch;
         flex-direction: column;
-        align-items: center;
     }
 
-    .btnMenu1, .each {
-        width: 90%;
-        font-size: 14px;
+    .menu2 > div {
+        width: 100%;
     }
 
-    .pageIdentifier {
-        width: 100px;
-        font-size: 14px;
+    .each {
+        width: 100%;
     }
 }

@@ -1,47 +1,26 @@
-const { Diet } = require('../db')
-const { API_KEY } = process.env
-const axios = require('axios')
+const { Diet } = require('../db');
+const { API_KEY } = process.env;
+const axios = require('axios');
 
 const types = async (req, res) => {
     try {
-        
         const allDiets = await Diet.findAll();
-        if(allDiets.length) {
-            res.json(allDiets)
-            //ojo acá con lo que llega luego al estado de dietas en el frontend!!!!
+        if (allDiets.length) return res.json(allDiets);
 
-        } else {
-            const apiCall = await axios(`https://api.spoonacular.com/recipes/complexSearch?apiKey=${API_KEY}&addRecipeInformation=true&number=100`)
-            const apiDiets = apiCall.data.results.map( ele => ele.diets )
-            // console.log(apiDiets)
+        const apiCall = await axios.get('https://api.spoonacular.com/recipes/complexSearch', {
+            params: {
+                apiKey: API_KEY,
+                addRecipeInformation: true,
+                number: 100,
+            },
+        });
+        const diets = new Set(apiCall.data.results.flatMap((recipe) => recipe.diets));
+        await Promise.all(Array.from(diets, (name) => Diet.findOrCreate({ where: { name } })));
 
-            const mixDiets = []
-
-            apiDiets.forEach( ele => {
-                // console.log(ele) ele me trae el array con los tipos de dietas en un string  
-                ele.forEach( d => {
-                    // console.log(d)  d me trae todas las dietas como un string solamente, para luego ser pusheadas al array vacío mixDiets.
-                    mixDiets.push(d)
-                })
-            })
- 
-            const diets = new Set(mixDiets)
-            //acá estoy sacando de mixDiets, las dietas que se repitan para dejar solamente las que NO se repiten. 
-
-            diets.forEach( typeOfDiet => {
-                Diet.findOrCreate({
-                    where:{
-                        name: typeOfDiet
-                    }
-                })
-            })
-
-            const allDiets2 = await Diet.findAll();
-            res.json(allDiets2)
-        }
+        return res.json(await Diet.findAll());
     } catch (error) {
-        res.status(404).json({msg: `dietTypes esta entrando al error`, error: error})
+        return res.status(502).json({ error: 'Unable to load diet types from Spoonacular' });
     }
-}
+};
 
-module.exports = {types}
+module.exports = { types };

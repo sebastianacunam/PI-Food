@@ -4,11 +4,10 @@ const recipes = async (req, res) => {
     const { name } = req.query
     
     try {
-    const allRecipes = await getAllRecipes();
+        const allRecipes = await getAllRecipes();
         if (!name) res.send (allRecipes)
         else {
             let recipeName = await allRecipes.filter( r => r.name.toLowerCase().includes(name.toLowerCase()))
-            console.log(recipeName, "toy akaa")
             
             if(!recipeName.length) {
                 res.sendStatus(404)
@@ -17,7 +16,8 @@ const recipes = async (req, res) => {
             }
         }
     } catch (err) {
-        console.log(err)
+        console.error('Unable to load recipes:', err.message);
+        res.status(502).json({ error: 'Unable to load recipes from Spoonacular or the database' });
     }
 }
 
